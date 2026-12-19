@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bingwa ChapChap Live Sales</title>
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#1b1f3a;--dim:#5d6285;--faint:#9aa0c0;--line:#e4e6f2;--acc:#5b5bf0;--ok:#12a150;--bad:#e5384f;--warn:#e69a00;--grey:#8a93b5;--purple:#8a4bd8;--run:#2f7cf6}
+@media (prefers-color-scheme:dark){:root{--bg:#101226;--card:#1a1d38;--ink:#eef0ff;--dim:#a6abd0;--faint:#6f75a0;--line:#2a2e52;--acc:#8c8cff;--ok:#3ccf82;--bad:#ff6b7f;--warn:#ffc04d;--grey:#8a93b5;--purple:#b88bff;--run:#6aa6ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:19px;margin:0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c,var(--grey)) 16%,transparent);color:var(--c,var(--grey))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:14px;background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+input[type=text],input[type=password]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+label{display:block;font-size:12.5px;color:var(--dim);margin:12px 0 4px}
+.small{font-size:12.5px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:18px}
+.tile span{font-size:12px;color:var(--dim)}
+.phones{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.ph{flex:0 0 auto;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;cursor:pointer}
+.ph.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ph b{display:flex;align-items:center;gap:6px;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);display:inline-block}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:6px 0 8px}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:99px;padding:6px 13px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+.row .l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row .l2{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:13px;color:var(--dim)}
+.row b.amt{font-size:15px}
+.det{white-space:normal;display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;white-space:pre-wrap;word-break:break-word}
+.row.open .det{display:block}
+.try{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.try i{display:block;font-style:normal;font-size:11.5px;color:var(--faint);margin-bottom:2px}
+@keyframes fl{from{background:color-mix(in srgb,var(--acc) 22%,var(--card))}to{background:var(--card)}}
+.row.fl{animation:fl 2.4s ease-out}
+.empty{text-align:center;color:var(--dim);padding:26px 10px}
+.hide{display:none!important}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .btn{flex:1;padding:10px 8px;font-size:13.5px}
+.btn.bad{background:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:default}
+.mask{position:fixed;inset:0;background:rgba(10,12,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:90vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:18px}
+.warn{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-radius:12px;padding:9px 11px;font-size:13px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-size:14px;z-index:10;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login" class="card hide" style="margin-top:30px">
+  <h1>Bingwa ChapChap Live Sales</h1>
+  <p class="small">Live view of the sales on your selling phones, with Retry and Delete for a sale (they act on the phone itself).</p>
+  <label for="url">Your Firebase database link</label>
+  <input id="url" type="text" autocomplete="off" spellcheck="false" placeholder="https://your-project-default-rtdb.region.firebasedatabase.app" value="">
+  <label for="code">Link code of a selling phone (the 10 letters in its Settings, Connect link). Each phone has its own: add the others after signing in.</label>
+  <input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK">
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="remember" type="checkbox" checked> Remember on this device</label>
+  <p class="small">The code never leaves this page. It opens the sealed data in Firebase here, on your device. Anyone with the code can also Retry or Delete sales on that phone: keep it private, and untick Remember on a shared computer.</p>
+  <button class="btn" id="go" style="margin-top:6px;width:100%">OPEN LIVE SALES</button>
+  <div id="loginErr" class="err"></div>
+</div>
+
+<div id="app" class="hide">
+  <div class="top">
+    <h1>Live sales</h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="conn" class="pill" style="--c:var(--grey)">Connecting…</span>
+      <button class="btn ghost" id="add" style="padding:7px 12px">+ Phone</button>
+      <button class="btn ghost" id="out" style="padding:7px 12px">Sign out</button>
+    </div>
+  </div>
+  <div id="tiles" class="tiles"></div>
+  <div id="phones" class="phones"></div>
+  <div class="chips" id="chips"></div>
+  <input id="q" type="text" placeholder="Search name, number or offer" style="margin-bottom:10px">
+  <div id="feed"></div>
+  <p class="small" id="foot" style="text-align:center;margin-top:14px"></p>
+</div>
+
+</div>
+<script>
+"use strict";
+const ALPHABET="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const enc=s=>new TextEncoder().encode(s);
+const $=id=>document.getElementById(id);
+const cleanCode=s=>[...s.toUpperCase()].filter(c=>ALPHABET.includes(c)).join("");
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let baseUrl="", retryT={};
+const sources=[];  // {code, ch, aes, es, live}
+const raw={};      // "channel/phone id" -> sealed text
+const phones={};   // "channel/phone id" -> snapshot (with ._src)
+const sig={};      // row key -> signature (to flash changes)
+let filterStatus="all", filterPhone="", query="", open=new Set();
+
+async function derive(code){
+  const base=await crypto.subtle.importKey("raw",enc(code),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc("ussdrunner-link-v1"),iterations:20000,hash:"SHA-256"},base,256);
+  const aes=await crypto.subtle.importKey("raw",bits,"AES-GCM",false,["encrypt","decrypt"]);
+  const hk=await crypto.subtle.importKey("raw",bits,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const ch=hex(await crypto.subtle.sign("HMAC",hk,enc("ussdrunner-channel-v2"))).slice(0,32);
+  return {code,aes,ch,es:null,live:false};
+}
+async function openSealed(aes,s){
+  try{
+    const dot=s.indexOf("."); if(dot<=0) return null;
+    const iv=b64(s.slice(0,dot)), ct=b64(s.slice(dot+1));
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv},aes,ct);
+    return JSON.parse(new TextDecoder().decode(pt));
+  }catch(e){return null}
+}
+async function seal(aes,text){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},aes,enc(text)));
+  const t=a=>btoa(String.fromCharCode(...a));
+  return t(iv)+"."+t(ct);
+}
+
+async function take(src,id,sealed){
+  const k=src.ch+"/"+id;
+  if(sealed==null){delete raw[k];delete phones[k];return}
+  if(raw[k]===sealed) return;
+  raw[k]=sealed;
+  const j=await openSealed(src.aes,sealed);
+  if(j){j._src=src;j._id=k;phones[k]=j} else delete phones[k];
+}
+async function onPut(src,path,data){
+  path=(path||"/").replace(/^\/+|\/+$/g,"");
+  if(path===""){
+    const seen=new Set();
+    if(data&&typeof data==="object") for(const [k,v] of Object.entries(data)){seen.add(src.ch+"/"+k);if(typeof v==="string") await take(src,k,v)}
+    for(const k of Object.keys(raw)) if(k.startsWith(src.ch+"/")&&!seen.has(k)){delete raw[k];delete phones[k]}
+  }else{
+    await take(src,path.split("/")[0],typeof data==="string"?data:null);
+  }
+  render();
+}
+async function onPatch(src,path,data){
+  path=(path||"/").replace(/^\/+|\/+$/g,"");
+  if(path===""&&data&&typeof data==="object") for(const [k,v] of Object.entries(data)) await take(src,k,typeof v==="string"?v:null);
+  render();
+}
+
+function connect(src){
+  clearTimeout(retryT[src.ch]);
+  if(src.es){src.es.close();src.es=null}
+  src.live=false; updateConn();
+  const es=new EventSource(baseUrl+"/r/"+src.ch+"/feed.json"); src.es=es;
+  es.addEventListener("open",()=>{src.live=true;src.refused=false;updateConn()});
+  es.addEventListener("put",e=>{try{const m=JSON.parse(e.data);onPut(src,m.path,m.data)}catch(x){}});
+  es.addEventListener("patch",e=>{try{const m=JSON.parse(e.data);onPatch(src,m.path,m.data)}catch(x){}});
+  es.addEventListener("cancel",()=>{src.refused=true;updateConn()});
+  es.addEventListener("auth_revoked",()=>{src.refused=true;updateConn()});
+  es.onerror=()=>{
+    src.live=false; updateConn();
+    if(es.readyState===2){es.close();src.es=null;retryT[src.ch]=setTimeout(()=>connect(src),5000)}
+  };
+}
+function updateConn(){
+  if(sources.some(s=>s.refused)) return setConn("Firebase refused: paste the new rules","var(--bad)");
+  const n=sources.filter(s=>s.live).length;
+  if(n===sources.length&&n>0) setConn("Live","var(--ok)");
+  else if(n>0) setConn("Live "+n+"/"+sources.length,"var(--warn)");
+  else setConn("Connecting…","var(--grey)");
+}
+function setConn(t,c){const e=$("conn");e.textContent=t;e.style.setProperty("--c",c)}
+
+// ---------------------------------------------------------------- actions on a phone (Retry / Delete)
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>ALPHABET[b%ALPHABET.length]).join("");
+async function callPhone(src,op,row){
+  const id=rid();
+  const body=JSON.stringify({v:1,id,ts:Date.now(),t:"act",op,row,from:"Web page"});
+  const sealed="URL1 "+await seal(src.aes,body);
+  const post=await fetch(baseUrl+"/r/"+src.ch+"/req.json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sealed)});
+  if(!post.ok) throw new Error(post.status===401||post.status===403?"Firebase refused: publish the new rules":"Firebase answered "+post.status);
+  for(let i=0;i<30;i++){
+    await new Promise(r=>setTimeout(r,1000));
+    const g=await fetch(baseUrl+"/r/"+src.ch+"/res/"+id+".json");
+    if(!g.ok) continue;
+    const t=await g.json();
+    if(typeof t==="string"){
+      fetch(baseUrl+"/r/"+src.ch+"/res/"+id+".json",{method:"DELETE"}).catch(()=>{});
+      const j=await openSealed(src.aes,t.replace(/^URL1 /,""));
+      if(!j) throw new Error("The phone's answer could not be read (wrong code?)");
+      if(j.why==="Unknown request") throw new Error("That phone needs the latest app version (v3.52) for Retry and Delete");
+      return j;
+    }
+  }
+  throw new Error("The phone did not answer. Is it on, with the Connect link switched on and internet?");
+}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
+function sheet(html){const m=document.createElement("div");m.className="mask";m.innerHTML='<div class="sheet">'+html+'</div>';document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m)m.remove()});return m}
+function actSheet(op,found){
+  const {r,p}=found, name=r.nm||r.n||"this sale";
+  const maybe=(r.l||"").toLowerCase().includes("may be sold");
+  const m=sheet(`<h2>${op==="retry"?"Retry this sale?":"Delete this sale?"}</h2>
+    <div class="small">${r.nm?esc(r.nm)+" · ":""}${esc(r.n||"")}<br>${esc(r.o||"")} · ${r.a>0?"Ksh "+r.a:""} · ${esc(r.l||r.s)}<br>On ${esc(p.name||"the phone")}</div>
+    ${op==="retry"?(maybe?`<div class="warn">This may already have been sold. Check the customer's line first, or they could be served twice.</div><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="chk"> I checked the customer's line</label>`
+      :`<p class="small">The phone dials this sale again, in the same row, exactly as its own Retry button does.</p>`)
+      :`<div class="warn">This removes the record from the phone's history. It cannot be undone.</div>`}
+    <div class="acts"><button class="btn ghost" id="no">Cancel</button><button class="btn ${op==="delete"?"bad":""}" id="yes" ${op==="retry"&&maybe?"disabled":""}>${op==="retry"?"RETRY":"DELETE"}</button></div>`);
+  const yes=m.querySelector("#yes"), chk=m.querySelector("#chk");
+  if(chk) chk.addEventListener("change",()=>{yes.disabled=!chk.checked});
+  m.querySelector("#no").addEventListener("click",()=>m.remove());
+  yes.addEventListener("click",async()=>{
+    yes.disabled=true; yes.textContent="WAITING FOR THE PHONE…";
+    try{
+      const j=await callPhone(p._src,op,r.id);
+      toast((j.ok?"":"Not done: ")+(j.msg||j.why||"")); 
+    }catch(e){toast("Not done: "+e.message)}
+    m.remove();
+  });
+}
+function findRow(key){
+  const i=key.lastIndexOf("/"); const pid=key.slice(0,i), rowId=key.slice(i+1);
+  const p=phones[pid]; if(!p) return null;
+  const r=(p.rows||[]).find(x=>String(x.id)===rowId); return r?{r,p}:null;
+}
+const RETRY_OK=new Set(["FAILED","CANCELLED","DRYRUN","SKIPPED"]), DEL_OK=new Set(["OK","FAILED","CANCELLED","SKIPPED","DRYRUN"]);
+
+// ---------------------------------------------------------------- display
+function colorOf(r){
+  const l=(r.l||"").toLowerCase(), s=r.s;
+  if(l.startsWith("offer deactivated")) return "var(--grey)";
+  if(l==="unmatched") return "var(--purple)";
+  if(l.includes("may be sold")) return "var(--bad)";
+  if(l.startsWith("waiting for customer")) return "var(--warn)";
+  if(s==="OK") return "var(--ok)";
+  if(s==="FAILED"||s==="CANCELLED") return "var(--bad)";
+  if(s==="QUEUED"||s==="RUNNING"||s==="SCHEDULED") return "var(--run)";
+  if(s==="HELD") return "var(--warn)";
+  return "var(--grey)";
+}
+function group(r){
+  if(r.s==="OK") return "ok";
+  if(r.s==="FAILED"||r.s==="CANCELLED") return (r.l||"").toLowerCase().startsWith("waiting for customer")?"pending":"failed";
+  if(["QUEUED","RUNNING","SCHEDULED","HELD"].includes(r.s)) return "pending";
+  return "other";
+}
+function ago(t){
+  const s=Math.max(0,Math.round((Date.now()-t)/1000));
+  if(s<60) return s+"s ago"; if(s<3600) return Math.floor(s/60)+" min ago";
+  if(s<86400) return Math.floor(s/3600)+" h ago"; return Math.floor(s/86400)+" d ago";
+}
+function clock(t){
+  const d=new Date(t), now=new Date();
+  const hm=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  return d.toDateString()===now.toDateString()?hm:d.toLocaleDateString([],{day:"2-digit",month:"short"})+" "+hm;
+}
+function allRows(){
+  const out=[];
+  for(const [pid,p] of Object.entries(phones)) for(const r of (p.rows||[])) out.push({pid,pname:p.name||"Phone",r});
+  out.sort((a,b)=>b.r.t-a.r.t);
+  return out;
+}
+
+function render(){
+  const list=Object.entries(phones);
+  // totals
+  let ok=0,failed=0,pending=0,sold=0,comm=0;
+  for(const [,p] of list){const t=p.today||{};ok+=t.ok||0;failed+=t.failed||0;pending+=t.pending||0;sold+=t.sold||0;comm+=t.comm||0}
+  $("tiles").innerHTML=
+    tile("Sold today",ok,"var(--ok)")+tile("Failed",failed,failed?"var(--bad)":"var(--ink)")+tile("Pending",pending,pending?"var(--run)":"var(--ink)")+
+    tile("Airtime used","Ksh "+sold,"var(--ink)")+tile("Commission","Ksh "+comm.toFixed(2),"var(--ink)");
+  document.title=(failed?"("+failed+" failed) ":"")+"Bingwa ChapChap Live Sales";
+
+  // phones
+  $("phones").innerHTML=list.map(([pid,p])=>{
+    const age=Date.now()-(p.at||0), off=age>10*60*1000;
+    const tag=p.stopped?"Stopped":p.paused?"Paused":"";
+    return `<div class="ph ${filterPhone===pid?"on":""}" data-pid="${esc(pid)}"><b><span class="dot" style="background:${off?"var(--warn)":p.paused||p.stopped?"var(--grey)":"var(--ok)"}"></span>${esc(p.name||"Phone")}</b>
+      <div class="small">${off?"Not heard for "+ago(p.at).replace(" ago",""):"Updated "+ago(p.at||0)}${tag?" · "+tag:""}</div>
+      <div class="small">${esc(p.mode||"")}${p.bal?" · "+esc(p.bal):" · airtime not checked"}${p.balAt?" ("+ago(p.balAt)+")":""}</div><button class="btn ghost" data-bal="${esc(pid)}" style="margin-top:6px;padding:5px 10px;font-size:12px">Refresh airtime</button>${p.note?`<div class="small">${esc(p.note)}</div>`:""}</div>`;
+  }).join("")||"";
+
+  // chips
+  const rows=allRows();
+  const cnt={all:rows.length,ok:0,failed:0,pending:0,other:0};
+  rows.forEach(x=>cnt[group(x.r)]++);
+  const defs=[["all","All"],["ok","Success"],["failed","Failed"],["pending","Pending"],["other","Other"]];
+  $("chips").innerHTML=defs.map(([k,n])=>`<div class="chip ${filterStatus===k?"on":""}" data-k="${k}">${n} ${cnt[k]}</div>`).join("");
+
+  // feed
+  const q=query.trim().toLowerCase();
+  const shown=rows.filter(x=>(filterStatus==="all"||group(x.r)===filterStatus)&&(!filterPhone||x.pid===filterPhone)&&
+    (!q||((x.r.n||"")+" "+(x.r.nm||"")+" "+(x.r.o||"")+" "+(x.r.l||"")).toLowerCase().includes(q))).slice(0,150);
+  const multi=list.length>1;
+  const html=shown.map(({pid,pname,r})=>{
+    const key=pid+"/"+r.id, s=(r.s||"")+"|"+(r.at||0)+"|"+(r.r||"").length+"|"+(r.tr||[]).length;
+    const flash=(key in sig&&sig[key]!==s)||(!(key in sig)&&Object.keys(sig).length>0&&Date.now()-r.t<120000);
+    sig[key]=s;
+    const c=colorOf(r);
+    const tries=(r.tr||[]).slice().reverse();
+    return `<div class="row ${open.has(key)?"open":""} ${flash?"fl":""}" data-key="${esc(key)}">
+      <div class="l1"><span><b>${esc(r.nm||r.n||"-")}</b> <span class="small">${esc(clock(r.t))}</span></span><b class="amt">${r.a>0?"Ksh "+r.a:""}</b></div>
+      <div class="l2"><span>${r.nm?esc(r.n||"")+" · ":""}${esc(r.o||"")}${r.at?` · try ${r.at+1}`:""}${multi?` · ${esc(pname)}`:""}</span><span class="pill" style="--c:${c}">${esc(r.l||r.s)}</span></div>
+      <div class="det">${r.s==="SCHEDULED"&&r.ru?`<div class="small">Runs at ${esc(clock(r.ru))}</div>`:""}<b>Response</b><div style="white-space:pre-wrap">${esc(r.r||"-")}</div>
+        ${tries.length>1?`<b style="display:block;margin-top:8px">Every try, latest first</b>`+tries.map((t,i)=>`<div class="try"><i>Try ${tries.length-i} · ${esc(clock(t[0]))}</i>${esc(t[1])}</div>`).join(""):""}
+        <div class="small" style="margin-top:8px">${esc(r.md||"")} · ${esc(r.src||"")} · ${esc(pname)}</div>${actions(r)}</div></div>`;
+  }).join("");
+  $("feed").innerHTML=html||`<div class="empty">${list.length?"No sales match this filter.":"No phone has sent sales yet.<br>Check the link code, that the selling phone has Live sales page switched on, and that the new Firebase rules are published."}</div>`;
+  $("foot").textContent=list.length?"Showing the last 36 hours, up to 40 sales per phone. Numbers are masked; names are shown. Retry and Delete act on the phone itself.":"";
+}
+function actions(r){
+  const lbl=(r.l||"").toLowerCase();
+  const canRetry=RETRY_OK.has(r.s)&&!lbl.startsWith("waiting for customer")&&!lbl.startsWith("unmatched")&&!lbl.startsWith("offer deactivated");
+  const canDel=DEL_OK.has(r.s);
+  if(!canRetry&&!canDel) return "";
+  return `<div class="acts">${canRetry?'<button class="btn" data-op="retry">Retry</button>':""}${canDel?'<button class="btn bad" data-op="delete">Delete</button>':""}</div>`;
+}
+const tile=(l,v,c)=>`<div class="tile"><b style="color:${c}">${esc(v)}</b><span>${esc(l)}</span></div>`;
+
+// ---------------------------------------------------------------- events
+document.addEventListener("click",e=>{
+  const bb=e.target.closest("button[data-bal]");
+  if(bb){e.stopPropagation();const p=phones[bb.dataset.bal];if(!p)return;bb.disabled=true;const old=bb.textContent;bb.textContent="Asking the phone…";
+    callPhone(p._src,"balance",0).then(j=>{toast(j.why==="No sale chosen"?"That phone needs the latest app version for this":(j.ok?"":"Not done: ")+(j.msg||j.why||""))}).catch(x=>toast("Not done: "+x.message)).finally(()=>{bb.disabled=false;bb.textContent=old});return}
+  const ab=e.target.closest("button[data-op]"); if(ab){e.stopPropagation();const f=findRow(ab.closest(".row").dataset.key);if(f)actSheet(ab.dataset.op,f);return}
+  const ph=e.target.closest(".ph"); if(ph){filterPhone=filterPhone===ph.dataset.pid?"":ph.dataset.pid;render();return}
+  const ch=e.target.closest(".chip"); if(ch){filterStatus=ch.dataset.k;render();return}
+  const row=e.target.closest(".row"); if(row&&!getSelection().toString()){
+    const k=row.dataset.key; open.has(k)?open.delete(k):open.add(k); row.classList.toggle("open");
+  }
+});
+$("q").addEventListener("input",e=>{query=e.target.value;render()});
+setInterval(()=>{if(Object.keys(phones).length) render()},20000);
+
+let remember=true;
+function saveCodes(){
+  try{ if(remember) localStorage.setItem("bcc_live",JSON.stringify({u:baseUrl,codes:sources.map(x=>x.code)})); else localStorage.removeItem("bcc_live") }catch(e){}
+}
+async function addCode(code){
+  const clean=cleanCode(code);
+  if(clean.length!==10) throw new Error("The link code has 10 letters and digits (like ABCDE-FGHJK).");
+  if(sources.some(x=>x.code===clean)) throw new Error("That code is already added.");
+  const src=await derive(clean); sources.push(src); connect(src); saveCodes();
+}
+async function start(url,code,rem){
+  $("loginErr").textContent="";
+  let u=url.trim().replace(/\/+$/,"").replace(/\.json$/,"");
+  if(!/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u)){$("loginErr").textContent="That is not a Firebase Realtime Database link.";return}
+  $("go").disabled=true; $("go").textContent="OPENING…";
+  try{
+    baseUrl=u; remember=rem;
+    await addCode(code);
+    $("login").classList.add("hide"); $("app").classList.remove("hide");
+  }catch(e){$("loginErr").textContent=e.message}
+  $("go").disabled=false; $("go").textContent="OPEN LIVE SALES";
+}
+$("go").addEventListener("click",()=>start($("url").value,$("code").value,$("remember").checked));
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+$("add").addEventListener("click",()=>{
+  const m=sheet(`<h2>Add a selling phone</h2><p class="small">Each selling phone has its own link code (its Settings, Connect link).</p>
+    <input id="nc" type="password" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK"><div id="ne" class="err"></div>
+    <div class="acts"><button class="btn ghost" id="nx">Cancel</button><button class="btn" id="ny">ADD</button></div>`);
+  m.querySelector("#nx").addEventListener("click",()=>m.remove());
+  m.querySelector("#ny").addEventListener("click",async()=>{
+    try{await addCode(m.querySelector("#nc").value);m.remove();toast("Added. Its sales appear in a moment.")}
+    catch(e){m.querySelector("#ne").textContent=e.message}
+  });
+});
+$("out").addEventListener("click",()=>{
+  try{localStorage.removeItem("bcc_live")}catch(e){}
+  sources.forEach(x=>{clearTimeout(retryT[x.ch]);if(x.es)x.es.close()}); sources.length=0;
+  for(const k in phones) delete phones[k]; for(const k in raw) delete raw[k];
+  $("app").classList.add("hide"); $("login").classList.remove("hide"); $("code").value=""; render();
+});
+(async function init(){
+  let saved=null; try{saved=JSON.parse(localStorage.getItem("bcc_live")||"null")}catch(e){}
+  if(!(window.crypto&&crypto.subtle)){
+    $("login").classList.remove("hide");
+    $("loginErr").textContent="This page needs a secure address (https://) or the file opened directly. Open it from your hosting link.";
+    return;
+  }
+  const codes=saved&&(saved.codes||(saved.c?[saved.c]:[]));
+  if(saved&&saved.u&&codes&&codes.length){
+    baseUrl=saved.u; remember=true;
+    $("login").classList.add("hide"); $("app").classList.remove("hide");
+    for(const c of codes){try{await addCode(c)}catch(e){}}
+  }else $("login").classList.remove("hide");
+})();
+</script>
+</body>
+</html>
